@@ -2,7 +2,7 @@
 const interval = setTimeout(() => {}, Math.pow(2, 30));
 
 Deno.addSignalListener("SIGINT", () => {
-  console.log("done");
+  Deno.stderr.writeSync(new TextEncoder().encode("done\n"));
   clearInterval(interval);
 });
 
